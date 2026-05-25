@@ -280,6 +280,8 @@ def parse_args() -> argparse.Namespace:
         description="Scrape web novel chapters and compile them into a single text file."
     )
 
+    parser.add_argument("--ui", "--tui", action="store_true",
+                        help="Launch the Terminal User Interface (TUI) mode.")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL,
                         help="Base URL pattern for chapters.")
     parser.add_argument("--story-code", type=int, default=DEFAULT_STORY_CODE,
@@ -304,6 +306,18 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    
+    # Launch TUI mode if --ui flag is provided
+    if args.ui:
+        try:
+            from tui.app import run_tui
+            run_tui()
+        except ImportError:
+            logging.error("Textual is not installed. Run 'pip install textual'.")
+            raise SystemExit(1)
+        return
+    
+    # Otherwise, run CLI mode
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(levelname)s: %(message)s",
