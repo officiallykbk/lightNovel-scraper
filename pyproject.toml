@@ -1,0 +1,14 @@
+[project]
+name = "light-novel-epub-scraper"
+version = "0.1.0"
+description = "Light novel EPUB scraper with requests + readability-lxml + Playwright fallback."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "ebooklib>=0.18",
+    "lxml>=6.1.1",
+    "playwright>=1.60.0",
+    "readability-lxml>=0.8.4.1",
+    "requests>=2.34.2",
+]
